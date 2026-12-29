@@ -37,12 +37,14 @@ Develop an application that will detect real-time ASL fingerspelling using our l
 
 ### Step 1:
 
-1. Python Version - 3.12.6 (or something idk get python)
-2. Git Clone - You know how to do that
-3. Create Environment - `python -m venv asl_env`
-4. Run Said Environemt - `source venv/bin/activate`
-5. Download Stoof - `pip install -r requirements.txt`
+Go look at docs folder it has what you need to do. 
 
 ### Step 2:
 
-I have no actual idea how to do this.
+1. Use OpenCV to get access to your webcam
+2. Use Mediapipe to recognize your hands
+3. Save the hand landmarks into a csv file
+4. Load the csv file and feed it into Scikit-Learn
+5. Pass the live hand coordinates into the saved Scikit-Learn model and displays the predictied lettter on the screen
+
+We are at item 3. :D
