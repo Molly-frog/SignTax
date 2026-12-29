@@ -13,7 +13,7 @@ mp_drawing = vision.drawing_utils
 mp_drawing_styles = vision.drawing_styles
 # HandConnections = vision.HandLandmarksConnections
 
-DEFAULT_MODEL_PATH = Path(__file__).resolve().parent.parent.parent / "models" / "hand_landmarker.task"
+DEFAULT_MODEL_PATH = Path(__file__).resolve().parent.parent.parent.parent / "models" / "hand_landmarker.task"
 
 print(DEFAULT_MODEL_PATH)
 
