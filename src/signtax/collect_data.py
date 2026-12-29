@@ -5,19 +5,19 @@ import cv2
 import mediapipe as mp
 from mediapipe.tasks.python import BaseOptions, vision
 
-BASE_DIR =  Path(__file__).resolve().parent.parent
-MODEL_PATH = BASE_DIR / "models" / "hand_landmarker.task"
-DATA_DIR = BASE_DIR / "data"
-CSV_PATH = DATA_DIR / "asl_data.csv"
-
 mp_drawing = vision.drawing_utils
 mp_drawing_styles = vision.drawing_styles
 
+BASE_DIR = Path(__file__).resolve().parent.parent.parent 
+MODEL_PATH = BASE_DIR / "models" / "hand_landmarker.task"
+DATA_DIR = BASE_DIR / "data"
+CSV_PATh = DATA_DIR / "asl_data.csv"
+ 
 def create_hand_landmarker(model_path: Path = MODEL_PATH) -> vision.HandLandmarker:
     """Create a MediaPipe HandLandmarker configured for video stream frames."""
     options = vision.HandLandmarkerOptions(
         base_options=BaseOptions(model_asset_path=str(model_path)),
-        running_mode=vision.VisionRunningMode.VIDEO,
+        running_mode=vision.RunningMode.VIDEO,
         num_hands=2,
     )
     return vision.HandLandmarker.create_from_options(options)
@@ -54,7 +54,7 @@ def run_webcam(model_path: Path = MODEL_PATH, camera_index: int = 0) -> None:
                         mp_drawing.draw_landmarks(
                             flipped_frame,
                             hand_landmarks,
-                            vision.HandConnections.HAND_CONNECTIONS,
+                            vision.HandLandmarksConnections.HAND_CONNECTIONS,
                             mp_drawing_styles.get_default_hand_landmarks_style(),
                             mp_drawing_styles.get_default_hand_connections_style()
                         )
