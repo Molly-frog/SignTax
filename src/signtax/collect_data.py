@@ -66,14 +66,14 @@ def run_webcam(model_path: Path = MODEL_PATH, camera_index: int = 0) -> None:
                     
                     if key == 27:
                         break
-                    elif (key >= ord('a') and key <= ord('z')) or (key >= ord('A') and key <= ord('Z')):
+                    elif (ord('a' <= key <= ord('z'))) or (ord('A') <= key <= ord('Z')):
                         letter = chr(key).upper()
                         itemnum = 1
                         row = [letter]
                         for lm in result.hand_landmarks[0]:
                             row.append(f"{itemnum}[x:{lm.x}, y:{lm.y}, z:{lm.z}]")
                             itemnum += 1
-                            
+
                         csv_writer = csv.writer(csv_file)
                         csv_writer.writerow(row) 
 
