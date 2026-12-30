@@ -1,4 +1,6 @@
 import csv
+from pathlib import Path
+
 
 # Find the feilds
 
@@ -29,6 +31,15 @@ with open('asl_data.csv', 'a', newline="") as csv_file:
 # then see if you click an a-c
 # collect hand cords into the csv file
 
+CSV_PATH = DATA_DIR / "asl_data.csv"
 
+key = ""
+
+
+
+with open(CSV_PATH, 'w', newline="") as csv_file:
+    if key == ord('a'):
+        csv_writer = csv.writer(csv_file)
+        csv_writer.writerow(key)
 
 
